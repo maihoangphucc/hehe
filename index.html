@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Một Điều Đặc Biệt ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Bước 1 -->
+        <div class="step active" id="step1">
+            <h1>✨ Halooooo ✨</h1>
+            <p class="question">Vui lòng nhập tên 🌸</p>
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="Nhập tên...">
+            </div>
+            <button class="btn" onclick="nextStep(1)">Tiếp Theo</button>
+        </div>
+
+        <!-- Bước 2 -->
+        <div class="step" id="step2">
+            <h1>Heloo <span id="userName1"></span>💝 </h1>
+            <p class="question">Sắp tới đông roài đóoo</p>
+            <p class="question" style="font-size: 20px; margin-top: 0px;">
+                Và giờ có này muốn nói nàyyy...
+            </p>
+            <button class="btn" onclick="nextStep(2)">Là gì? 💭</button>
+        </div>
+
+        <!-- Bước 3 -->
+        <div class="step" id="step3">
+            <h1>❤️ <span id="userName2"></span> ❤️</h1>
+            <div class="final-reveal">
+                Hay là thử quen nhau đii 💕<br>
+            </div>
+            <div class="choices" style="margin-top: 40px;">
+                <button class="btn" onclick="sayYes()">
+                    OK luôn 💖
+                </button>
+                <button class="btn" id="noBtn" style="background: linear-gradient(135deg, #ff6b6b, #ffa502);" 
+                        onmouseover="runAway()" onclick="runAway()">
+                    Để nghĩ đã...
+                </button>
+            </div>
+        </div>
+
+        <!-- Bước 4 -->
+        <div class="step" id="step4">
+            <h1>🎉 Cảm ơn nhiều! 🎉</h1>
+            <div class="poem">
+                <p>Chọn đúng roài đó  💕</p>
+            </div>
+            <div style="font-size: 60px; margin: 30px 0;">
+                💑 👫 💏 💝 💖 💗
+            </div>
+            <p style="color: white; font-size: 18px;">
+                hehee ✨
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

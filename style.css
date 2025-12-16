@@ -1,0 +1,284 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Hiệu ứng sao lấp lánh */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { 
+        opacity: 0.3; 
+        transform: scale(1); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.5); 
+    }
+}
+
+/* Hiệu ứng ánh sáng rơi */
+.light {
+    position: absolute;
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, #fff, transparent);
+    animation: fall linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes fall {
+    to { 
+        transform: translateY(100vh); 
+    }
+}
+
+.container {
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    backdrop-filter: blur(10px);
+    padding: 60px 40px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 20px 60px rgba(255,255,255,0.1);
+    text-align: center;
+    max-width: 700px;
+    position: relative;
+    z-index: 10;
+    animation: appear 1.5s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step {
+    display: none;
+    color: white;
+}
+
+.step.active {
+    display: block;
+    animation: fadeSlide 0.8s ease-out;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 30px;
+    background: linear-gradient(45deg, #ff6ec4, #7873f5, #4facfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.question {
+    font-size: 24px;
+    line-height: 1.8;
+    margin: 25px 0;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+.input-group {
+    margin: 30px 0;
+}
+
+input {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+input:focus {
+    outline: none;
+    border-color: #ff6ec4;
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 0 20px rgba(255,110,196,0.5);
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.btn {
+    background: linear-gradient(135deg, #ff6ec4, #7873f5);
+    color: white;
+    border: none;
+    padding: 16px 45px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s;
+    box-shadow: 0 10px 30px rgba(120,115,245,0.4);
+    font-weight: 600;
+    margin: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(120,115,245,0.6);
+}
+
+.choices {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.choice-btn {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 16px;
+}
+
+.choice-btn:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: #ff6ec4;
+    transform: scale(1.05);
+}
+
+.heart-burst {
+    position: fixed;
+    font-size: 30px;
+    pointer-events: none;
+    animation: burst 1s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(1);
+        opacity: 0;
+    }
+}
+
+.poem {
+    font-size: 20px;
+    line-height: 2;
+    color: #fff;
+    margin: 30px 0;
+    font-style: italic;
+}
+
+.progress {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6ec4, #7873f5);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.final-reveal {
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff6ec4, #7873f5, #4facfe, #ff6ec4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 2s linear infinite;
+    background-size: 300% 300%;
+    margin: 20px 0;
+}
+
+.emoji-rain {
+    position: fixed;
+    font-size: 40px;
+    animation: rain 4s linear;
+    pointer-events: none;
+}
+
+@keyframes rain {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
